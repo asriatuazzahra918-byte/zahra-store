@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="index.css" rel="stylesheet">
+</head>
+<body>
+    <h1>zahra fashion</h1>
+
+    <div id="container">
+        <div id="card-list"></div>
+        <div class="saldo" id="saldo"></div>
+    </div>
+    
+
+    <script>
+
+        const produk = [
+            {
+                name: "dres",
+                price: 150000,
+                img: "baju1.jpg",
+            },
+            {
+                name: "cute",
+                price: 200000,
+                img: "baju2.jpg",
+            },
+            {
+                name: "lov ",
+                price: 250000,
+                img: "baju3.jpg",
+            },
+            {
+                name: "wow",
+                price: 300000,
+                img: "baju4.jpg",
+            },
+            {
+                name: "cinta",
+                price: 200000,
+                img: "baju5.jpg",
+            },
+            {
+                name: "slay",
+                price: 500000,
+                img: "baju6.avif",
+            },
+            {
+                name: "aww",
+                price: 400000,
+                img: "baju7.jpg",
+            },
+            {
+                name: "lucu",
+                price: 300000,
+                img: "baju8.jpg",
+            },
+            {
+                name: "gemoy",
+                price: 100000,
+                img: "baju9.jpg",
+            },
+            {
+                name: "cantik",
+                price: 180000,
+                img: "baju10.jpg",
+            },
+            {
+                name: "dres",
+                price: 150000,
+                img: "baju1.jpg",
+            },
+            {
+                name: "cute",
+                price: 200000,
+                img: "baju2.jpg",
+            },
+            {
+                name: "lov ",
+                price: 250000,
+                img: "baju3.jpg",
+            },
+            {
+                name: "wow",
+                price: 300000,
+                img: "baju4.jpg",
+            },
+            {
+                name: "dres",
+                price: 150000,
+                img: "baju1.jpg",
+            },
+            {
+                name: "cute",
+                price: 200000,
+                img: "baju2.jpg",
+            },
+            {
+                name: "lov ",
+                price: 250000,
+                img: "baju3.jpg",
+            },
+            {
+                name: "wow",
+                price: 300000,
+                img: "baju4.jpg",
+            },
+             
+             
+             
+        ];
+
+        let saldo = 1500000;
+
+        // format rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // tampilkan saldo awal
+        document.getElementById("saldo").textContent =
+            `Saldo: ${formatRupiah(saldo)}`;
+
+        // tampilkan card produk
+        document.getElementById("card-list").innerHTML =
+            produk.map((item, index) => {
+                return `
+                    <div class="card">
+
+                        <img src="${item.img}" alt="${item.name}">
+
+                        <div class="card-body">
+
+                            <h2>${item.name}</h2>
+
+                            <h3 style="color:white">
+                                ${formatRupiah(item.price)}
+                            </h3>
+
+                            <button 
+                                class="btn btn-primary"
+                                data-index="${index}">
+                                Beli
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+            }).join("");
+
+        // tombol beli
+        const beli = document.querySelectorAll(".btn-primary");
+
+        beli.forEach((button) => {
+
+            button.addEventListener("click", () => {
+
+                const index = button.getAttribute("data-index");
+
+                const price = produk[index].price;
+
+                if (saldo >= price) {
+
+                    saldo -= price;
+
+                    document.getElementById("saldo").textContent =
+                        `Saldo: ${formatRupiah(saldo)}`;
+
+                    alert(
+                        `Anda membeli ${produk[index].name}
+seharga ${formatRupiah(price)}.
+Sisa saldo: ${formatRupiah(saldo)}`
+                    );
+
+                } else {
+
+                    alert("Saldo tidak cukup untuk membeli produk ini.");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
